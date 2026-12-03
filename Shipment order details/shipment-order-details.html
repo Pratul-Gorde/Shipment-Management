@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipment Order Details | REVIVE Shipment Manager Portal</title>
+  <link rel="stylesheet" href="shipment-order-details.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+    <a href="#" class="brand" data-route="dashboard"><span class="logo">R</span><span>REVIVE</span></a>
+    <span class="portal-title">Shipment Manager Portal</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="user"><span class="avatar">SM</span><div><small>Shipment Manager</small><strong>Full Name</strong></div></div>
+      <nav aria-label="Main">
+        <a href="#" data-route="dashboard">Dashboard</a>
+        <a href="#" data-route="orderDetails" class="active" aria-current="page">Order Details</a>
+        <a href="#" data-route="buyers">Buyers</a>
+        <a href="#" data-route="rfqs">RFQs &amp; Quotations</a>
+        <a href="#" data-route="analytics">Analytics</a>
+      </nav>
+      <nav class="side-bottom" aria-label="Account">
+        <a href="#" data-route="help">Help &amp; Support</a>
+        <a href="#" data-route="settings">Settings</a>
+        <a href="#" id="logoutLink">Log out</a>
+      </nav>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1>Shipment Order Details</h1>
+          <p>View complete order and shipment information.</p>
+        </div>
+        <a href="#" class="btn btn-ghost" data-route="orders">&lsaquo; Back to Orders</a>
+      </div>
+
+      <div class="grid">
+        <div class="col-main">
+          <section class="card">
+            <h2>Order Information</h2>
+            <div class="split">
+              <dl id="orderInfo"></dl>
+              <dl id="paymentInfo"></dl>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Delivery Information</h2>
+            <div class="split">
+              <dl id="contactInfo"></dl>
+              <dl id="addressInfo"></dl>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Ordered Spare Parts</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Part ID</th><th>Part Name</th><th>Appliance Model</th><th>Certification Status</th><th class="num">Quantity</th></tr>
+                </thead>
+                <tbody id="partsBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Shipment Summary</h2>
+            <div class="split">
+              <dl id="courierInfo"></dl>
+              <dl id="weightInfo"></dl>
+            </div>
+          </section>
+        </div>
+
+        <aside class="col-side">
+          <section class="card">
+            <h2>Tracking Timeline (From DHL)</h2>
+            <ol class="timeline" id="timeline"></ol>
+          </section>
+
+          <section class="card">
+            <h2>Delivery Information</h2>
+            <dl id="receiverInfo"></dl>
+            <button type="button" class="btn btn-primary block" id="contactCarrierBtn">Contact Carrier</button>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <span class="brand"><span class="logo">R</span><span>REVIVE</span></span>
+        <nav aria-label="Footer">
+          <a href="#" data-route="help">Help</a>
+          <a href="#" data-route="privacy">Privacy Policy</a>
+          <a href="#" data-route="terms">Terms of Use</a>
+        </nav>
+        <small>All rights reserved &copy; 2026 REVIVE</small>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="carrierDialog" aria-labelledby="dialogTitle">
+    <form id="carrierForm" novalidate>
+      <h2 id="dialogTitle">Contact Carrier</h2>
+      <p class="muted">Send a message to DHL about shipment <strong id="dlgShipId"></strong>.</p>
+
+      <label for="email">Your email</label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@company.com">
+      <span class="error" id="emailError" role="alert"></span>
+
+      <label for="phone">Mobile number <span class="muted">(optional)</span></label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="10-digit number" inputmode="numeric">
+      <span class="error" id="phoneError" role="alert"></span>
+
+      <label for="subject">Subject</label>
+      <select id="subject" name="subject">
+        <option value="">Select a subject</option>
+        <option>Delivery delay</option>
+        <option>Change delivery address</option>
+        <option>Damaged package</option>
+        <option>Other</option>
+      </select>
+      <span class="error" id="subjectError" role="alert"></span>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" maxlength="300"></textarea>
+      <span class="counter" id="counter">0 / 300</span>
+      <span class="error" id="messageError" role="alert"></span>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="shipment-order-details.js"></script>
+</body>
+</html>

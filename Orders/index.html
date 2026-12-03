@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders | Shipment Manager Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="orders">
+  <div id="header"></div>
+
+  <div class="app-body">
+    <div id="sidebar"></div>
+
+    <main class="content">
+      <p class="breadcrumb">Dashboard / <span>Orders</span></p>
+      <h1>Orders</h1>
+
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="shipped" aria-pressed="true">Shipped</button>
+        <button class="tab" data-tab="transit" aria-pressed="false">In Transit</button>
+        <button class="tab" data-tab="delivered" aria-pressed="false">Delivered</button>
+        <button class="tab" data-tab="out" aria-pressed="false">Out for Delivery</button>
+        <button class="tab" data-tab="delayed" aria-pressed="false">Delayed</button>
+      </div>
+
+      <form class="search-row" id="searchForm">
+        <input type="search" id="searchInput" aria-label="Search orders"
+               placeholder="Search by order number, buyer or shipment ID...">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="button" class="btn btn-outline" id="resetBtn">Reset</button>
+      </form>
+
+      <section class="card">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Buyer Name</th>
+              <th>Shipment ID</th>
+              <th>Current Status</th>
+              <th>Expected Delivery</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+        <p class="empty" id="emptyMessage" hidden>No orders found.</p>
+      </section>
+
+      <nav class="pagination" aria-label="Pages">
+        <span>Select Page</span>
+        <div id="pageButtons"></div>
+      </nav>
+
+      <p class="notice" id="notice" role="status"></p>
+    </main>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
